@@ -1,0 +1,1464 @@
+[
+    {
+        "id": "7620fe94c10dd96c",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "fb4ad5b0faed5d3f",
+        "type": "mqtt in",
+        "z": "7620fe94c10dd96c",
+        "name": "",
+        "topic": "incubator/data0987",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "884ba298595203df",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 350,
+        "y": 300,
+        "wires": [
+            [
+                "d2ec242c168d6274"
+            ]
+        ]
+    },
+    {
+        "id": "d2ec242c168d6274",
+        "type": "json",
+        "z": "7620fe94c10dd96c",
+        "name": "",
+        "property": "payload",
+        "action": "obj",
+        "pretty": false,
+        "x": 610,
+        "y": 300,
+        "wires": [
+            [
+                "c00ed7c6cfccec34"
+            ]
+        ]
+    },
+    {
+        "id": "c00ed7c6cfccec34",
+        "type": "function",
+        "z": "7620fe94c10dd96c",
+        "name": "function 3",
+        "func": "let d = msg.payload;\n\nmsg.incubator = d;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 800,
+        "y": 300,
+        "wires": [
+            [
+                "de0ad042b3142b2f",
+                "7b6117f421927ef8",
+                "a623a1447c0db0ad",
+                "9ade78e63748411e",
+                "ac09a111a127a256",
+                "50ce9302d838cdca",
+                "4a956436dcae2971",
+                "05ec459b56a96951",
+                "e2fcd0e72942e999",
+                "e7384e9ec51c3ff6",
+                "4f4d2c465229ab8a",
+                "1131c4c04029bf2a"
+            ]
+        ]
+    },
+    {
+        "id": "de0ad042b3142b2f",
+        "type": "ui_gauge",
+        "z": "7620fe94c10dd96c",
+        "name": "",
+        "group": "f4ba24c228e1cdb9",
+        "order": 3,
+        "width": "6",
+        "height": "4",
+        "gtype": "gage",
+        "title": "Temperature",
+        "label": "C",
+        "format": "{{msg.incubator.temperature}}",
+        "min": "15",
+        "max": "50",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 1070,
+        "y": 120,
+        "wires": []
+    },
+    {
+        "id": "7b6117f421927ef8",
+        "type": "ui_gauge",
+        "z": "7620fe94c10dd96c",
+        "name": "",
+        "group": "f4ba24c228e1cdb9",
+        "order": 4,
+        "width": "6",
+        "height": "4",
+        "gtype": "gage",
+        "title": "Humidity",
+        "label": "%",
+        "format": "{{msg.incubator.humidity}}",
+        "min": 0,
+        "max": "100",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 1060,
+        "y": 180,
+        "wires": []
+    },
+    {
+        "id": "a623a1447c0db0ad",
+        "type": "ui_gauge",
+        "z": "7620fe94c10dd96c",
+        "name": "",
+        "group": "f4ba24c228e1cdb9",
+        "order": 1,
+        "width": "6",
+        "height": "4",
+        "gtype": "gage",
+        "title": "Heart Rate",
+        "label": "bpm",
+        "format": "{{msg.incubator.heartRate}}",
+        "min": 0,
+        "max": "200",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 1070,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "9ade78e63748411e",
+        "type": "ui_gauge",
+        "z": "7620fe94c10dd96c",
+        "name": "",
+        "group": "f4ba24c228e1cdb9",
+        "order": 2,
+        "width": "6",
+        "height": "4",
+        "gtype": "gage",
+        "title": "SpO2",
+        "label": "%",
+        "format": "{{msg.incubator.spo2}}",
+        "min": 0,
+        "max": "100",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 1050,
+        "y": 300,
+        "wires": []
+    },
+    {
+        "id": "ac09a111a127a256",
+        "type": "ui_gauge",
+        "z": "7620fe94c10dd96c",
+        "name": "",
+        "group": "d28a164c95638aee",
+        "order": 4,
+        "width": "4",
+        "height": "4",
+        "gtype": "gage",
+        "title": "Air Quality",
+        "label": "units",
+        "format": "{{msg.incubator.mq135}}",
+        "min": 0,
+        "max": "4095",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 1070,
+        "y": 360,
+        "wires": []
+    },
+    {
+        "id": "27ae87ba05aea795",
+        "type": "ui_text",
+        "z": "7620fe94c10dd96c",
+        "group": "d28a164c95638aee",
+        "order": 5,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Door Status",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 1070,
+        "y": 420,
+        "wires": []
+    },
+    {
+        "id": "50ce9302d838cdca",
+        "type": "function",
+        "z": "7620fe94c10dd96c",
+        "name": "function 4",
+        "func": "msg.payload =\n    msg.incubator.door\n        ? \"OPEN\"\n        : \"CLOSED\";\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 840,
+        "y": 420,
+        "wires": [
+            [
+                "27ae87ba05aea795"
+            ]
+        ]
+    },
+    {
+        "id": "4a956436dcae2971",
+        "type": "function",
+        "z": "7620fe94c10dd96c",
+        "name": "function 5",
+        "func": "msg.payload =\n    msg.incubator.presence\n        ? \"DETECTED\"\n        : \"NOT DETECTED\";\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 840,
+        "y": 500,
+        "wires": [
+            [
+                "050969345fb14e11"
+            ]
+        ]
+    },
+    {
+        "id": "050969345fb14e11",
+        "type": "ui_text",
+        "z": "7620fe94c10dd96c",
+        "group": "d28a164c95638aee",
+        "order": 6,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Baby Presence",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 1080,
+        "y": 500,
+        "wires": []
+    },
+    {
+        "id": "05ec459b56a96951",
+        "type": "ui_text",
+        "z": "7620fe94c10dd96c",
+        "group": "4de107dcde037a26",
+        "order": 7,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "System Status",
+        "format": "{{msg.incubator.status}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 1080,
+        "y": 580,
+        "wires": []
+    },
+    {
+        "id": "e2fcd0e72942e999",
+        "type": "switch",
+        "z": "7620fe94c10dd96c",
+        "name": "",
+        "property": "incubator.emergency",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "1",
+                "vt": "num"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 1,
+        "x": 710,
+        "y": 660,
+        "wires": [
+            [
+                "d80940bea635abc3"
+            ]
+        ]
+    },
+    {
+        "id": "529f94026d2b9ad5",
+        "type": "ui_toast",
+        "z": "7620fe94c10dd96c",
+        "position": "top right",
+        "displayTime": "3",
+        "highlight": "",
+        "sendall": true,
+        "outputs": 0,
+        "ok": "OK",
+        "cancel": "",
+        "raw": false,
+        "className": "",
+        "topic": "",
+        "name": "Emergency Alert",
+        "x": 1080,
+        "y": 660,
+        "wires": []
+    },
+    {
+        "id": "d80940bea635abc3",
+        "type": "function",
+        "z": "7620fe94c10dd96c",
+        "name": "function 6",
+        "func": "msg.topic = \"EMERGENCY ALERT! Check incubator immediately.\";\nmsg.className = \"EMERGENCY\";\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 880,
+        "y": 660,
+        "wires": [
+            [
+                "529f94026d2b9ad5"
+            ]
+        ]
+    },
+    {
+        "id": "17e65ece85a0c15c",
+        "type": "ui_button",
+        "z": "7620fe94c10dd96c",
+        "name": "",
+        "group": "56c8d199cae0e744",
+        "order": 2,
+        "width": "6",
+        "height": "1",
+        "passthru": false,
+        "label": "Heater ON",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "x": 370,
+        "y": 740,
+        "wires": [
+            [
+                "9ca2d724fdb71495"
+            ]
+        ]
+    },
+    {
+        "id": "05acd7d097a20be4",
+        "type": "ui_button",
+        "z": "7620fe94c10dd96c",
+        "name": "",
+        "group": "56c8d199cae0e744",
+        "order": 4,
+        "width": "6",
+        "height": "1",
+        "passthru": false,
+        "label": "Fan ON",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "x": 360,
+        "y": 860,
+        "wires": [
+            [
+                "3ea3d69a23d78766"
+            ]
+        ]
+    },
+    {
+        "id": "ecc5c25039427d63",
+        "type": "ui_button",
+        "z": "7620fe94c10dd96c",
+        "name": "",
+        "group": "56c8d199cae0e744",
+        "order": 5,
+        "width": "6",
+        "height": "1",
+        "passthru": false,
+        "label": "Fan OFF",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "x": 360,
+        "y": 920,
+        "wires": [
+            [
+                "70c5e1eed55ad43b"
+            ]
+        ]
+    },
+    {
+        "id": "e7ee0586833aa32b",
+        "type": "ui_button",
+        "z": "7620fe94c10dd96c",
+        "name": "",
+        "group": "56c8d199cae0e744",
+        "order": 8,
+        "width": "6",
+        "height": "1",
+        "passthru": false,
+        "label": "Buzzer ON",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "x": 370,
+        "y": 980,
+        "wires": [
+            [
+                "f2f9c9f9262406c3"
+            ]
+        ]
+    },
+    {
+        "id": "c02869750dd7e4ef",
+        "type": "ui_button",
+        "z": "7620fe94c10dd96c",
+        "name": "",
+        "group": "56c8d199cae0e744",
+        "order": 3,
+        "width": "6",
+        "height": "1",
+        "passthru": false,
+        "label": "Heater OFF",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "x": 370,
+        "y": 800,
+        "wires": [
+            [
+                "d1d15bfef04b0ba3"
+            ]
+        ]
+    },
+    {
+        "id": "e71224f4e289e2e1",
+        "type": "ui_button",
+        "z": "7620fe94c10dd96c",
+        "name": "",
+        "group": "56c8d199cae0e744",
+        "order": 9,
+        "width": "6",
+        "height": "1",
+        "passthru": false,
+        "label": "Buzzer OFF",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "x": 370,
+        "y": 1040,
+        "wires": [
+            [
+                "c761a4dbde32da48"
+            ]
+        ]
+    },
+    {
+        "id": "9ca2d724fdb71495",
+        "type": "function",
+        "z": "7620fe94c10dd96c",
+        "name": "function 7",
+        "func": "msg.payload = JSON.stringify({\n    device: \"heater\",\n    command: \"ON\"\n});\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 640,
+        "y": 740,
+        "wires": [
+            [
+                "c914b0993731ab89"
+            ]
+        ]
+    },
+    {
+        "id": "d1d15bfef04b0ba3",
+        "type": "function",
+        "z": "7620fe94c10dd96c",
+        "name": "function 8",
+        "func": "msg.payload = JSON.stringify({\n    device: \"heater\",\n    command: \"OFF\"\n});\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 640,
+        "y": 800,
+        "wires": [
+            [
+                "c914b0993731ab89"
+            ]
+        ]
+    },
+    {
+        "id": "3ea3d69a23d78766",
+        "type": "function",
+        "z": "7620fe94c10dd96c",
+        "name": "function 9",
+        "func": "msg.payload = JSON.stringify({\n    device: \"fan\",\n    command: \"ON\"\n});\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 640,
+        "y": 860,
+        "wires": [
+            [
+                "c914b0993731ab89"
+            ]
+        ]
+    },
+    {
+        "id": "70c5e1eed55ad43b",
+        "type": "function",
+        "z": "7620fe94c10dd96c",
+        "name": "function 10",
+        "func": "msg.payload = JSON.stringify({\n    device: \"fan\",\n    command: \"OFF\"\n});\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 650,
+        "y": 920,
+        "wires": [
+            [
+                "c914b0993731ab89"
+            ]
+        ]
+    },
+    {
+        "id": "f2f9c9f9262406c3",
+        "type": "function",
+        "z": "7620fe94c10dd96c",
+        "name": "function 11",
+        "func": "msg.payload = JSON.stringify({\n    device: \"buzzer\",\n    command: \"ON\"\n});\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 650,
+        "y": 980,
+        "wires": [
+            [
+                "c914b0993731ab89"
+            ]
+        ]
+    },
+    {
+        "id": "c761a4dbde32da48",
+        "type": "function",
+        "z": "7620fe94c10dd96c",
+        "name": "function 12",
+        "func": "msg.payload = JSON.stringify({\n    device: \"buzzer\",\n    command: \"OFF\"\n});\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 650,
+        "y": 1040,
+        "wires": [
+            [
+                "c914b0993731ab89"
+            ]
+        ]
+    },
+    {
+        "id": "c914b0993731ab89",
+        "type": "mqtt out",
+        "z": "7620fe94c10dd96c",
+        "name": "",
+        "topic": "incubator/commands0987",
+        "qos": "2",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "884ba298595203df",
+        "x": 1030,
+        "y": 900,
+        "wires": []
+    },
+    {
+        "id": "e7384e9ec51c3ff6",
+        "type": "ui_gauge",
+        "z": "7620fe94c10dd96c",
+        "name": "",
+        "group": "d28a164c95638aee",
+        "order": 14,
+        "width": "4",
+        "height": "4",
+        "gtype": "gage",
+        "title": "Raw LDR",
+        "label": "raw",
+        "format": "{{msg.incubator.ldr}}",
+        "min": 0,
+        "max": "4095",
+        "colors": [
+            "#b30000",
+            "#e6e600",
+            "#65cb3a"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 1060,
+        "y": 60,
+        "wires": []
+    },
+    {
+        "id": "10b640614b68e535",
+        "type": "ui_button",
+        "z": "7620fe94c10dd96c",
+        "name": "",
+        "group": "56c8d199cae0e744",
+        "order": 10,
+        "width": "6",
+        "height": "1",
+        "passthru": false,
+        "label": "UV ON",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "x": 360,
+        "y": 1100,
+        "wires": [
+            [
+                "79d3aeb00bc8f181"
+            ]
+        ]
+    },
+    {
+        "id": "50787140d13f1889",
+        "type": "ui_button",
+        "z": "7620fe94c10dd96c",
+        "name": "",
+        "group": "56c8d199cae0e744",
+        "order": 11,
+        "width": "6",
+        "height": "1",
+        "passthru": false,
+        "label": "UV OFF",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "x": 360,
+        "y": 1160,
+        "wires": [
+            [
+                "4ce39564be60d66a"
+            ]
+        ]
+    },
+    {
+        "id": "7f0e5204750cb831",
+        "type": "ui_button",
+        "z": "7620fe94c10dd96c",
+        "name": "",
+        "group": "56c8d199cae0e744",
+        "order": 12,
+        "width": "6",
+        "height": "1",
+        "passthru": false,
+        "label": "Emergency ON",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "x": 380,
+        "y": 1220,
+        "wires": [
+            [
+                "4a294a397e9c4ec2"
+            ]
+        ]
+    },
+    {
+        "id": "79d3aeb00bc8f181",
+        "type": "function",
+        "z": "7620fe94c10dd96c",
+        "name": "function 13",
+        "func": "msg.payload = JSON.stringify({\n    device: \"uv\",\n    command: \"ON\"\n});\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 650,
+        "y": 1100,
+        "wires": [
+            [
+                "c914b0993731ab89"
+            ]
+        ]
+    },
+    {
+        "id": "4ce39564be60d66a",
+        "type": "function",
+        "z": "7620fe94c10dd96c",
+        "name": "function 14",
+        "func": "msg.payload = JSON.stringify({\n    device: \"uv\",\n    command: \"OFF\"\n});\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 650,
+        "y": 1160,
+        "wires": [
+            [
+                "c914b0993731ab89"
+            ]
+        ]
+    },
+    {
+        "id": "4a294a397e9c4ec2",
+        "type": "function",
+        "z": "7620fe94c10dd96c",
+        "name": "function 15",
+        "func": "msg.payload = JSON.stringify({\n    device: \"system\",\n    command: \"EMERGENCY\"\n});\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 650,
+        "y": 1220,
+        "wires": [
+            [
+                "c914b0993731ab89"
+            ]
+        ]
+    },
+    {
+        "id": "2ad7ad3d6608e5d7",
+        "type": "ui_button",
+        "z": "7620fe94c10dd96c",
+        "name": "",
+        "group": "56c8d199cae0e744",
+        "order": 13,
+        "width": "6",
+        "height": "1",
+        "passthru": false,
+        "label": "Emergency OFF",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "x": 380,
+        "y": 1280,
+        "wires": [
+            [
+                "7eb7b220cde147e6"
+            ]
+        ]
+    },
+    {
+        "id": "7eb7b220cde147e6",
+        "type": "function",
+        "z": "7620fe94c10dd96c",
+        "name": "function 16",
+        "func": "msg.payload = JSON.stringify({\n    device: \"system\",\n    command: \"RESET\"\n});\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 650,
+        "y": 1280,
+        "wires": [
+            [
+                "c914b0993731ab89"
+            ]
+        ]
+    },
+    {
+        "id": "4f4d2c465229ab8a",
+        "type": "function",
+        "z": "7620fe94c10dd96c",
+        "name": "function 17",
+        "func": "let d = msg.payload;\n\nmsg.method = \"POST\";\nmsg.url = \"https://api.thingspeak.com/update.json\";\n\nmsg.headers = {\n    \"Content-Type\": \"application/x-www-form-urlencoded\"\n};\n\nmsg.payload =\n    \"api_key=GSU516C8UY49IGCD\" +\n    \"&field1=\" + encodeURIComponent(d.temperature) +\n    \"&field2=\" + encodeURIComponent(d.humidity) +\n    \"&field3=\" + encodeURIComponent(d.heartRate) +\n    \"&field4=\" + encodeURIComponent(d.spo2) +\n    \"&field5=\" + encodeURIComponent(d.mq135) +\n    \"&field6=\" + encodeURIComponent(d.door) +\n    \"&field7=\" + encodeURIComponent(d.presence) +\n    \"&field8=\" + encodeURIComponent(d.status);\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1090,
+        "y": 780,
+        "wires": [
+            [
+                "ea3f7edbd57cf577"
+            ]
+        ]
+    },
+    {
+        "id": "ea3f7edbd57cf577",
+        "type": "http request",
+        "z": "7620fe94c10dd96c",
+        "name": "",
+        "method": "POST",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "https://api.thingspeak.com/update.json",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 1370,
+        "y": 780,
+        "wires": [
+            [
+                "934b43b78d748c99"
+            ]
+        ]
+    },
+    {
+        "id": "934b43b78d748c99",
+        "type": "debug",
+        "z": "7620fe94c10dd96c",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1640,
+        "y": 780,
+        "wires": []
+    },
+    {
+        "id": "130ecd140e78ec53",
+        "type": "inject",
+        "z": "7620fe94c10dd96c",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "30",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 1110,
+        "y": 1240,
+        "wires": [
+            [
+                "5cadb407cfc3b702"
+            ]
+        ]
+    },
+    {
+        "id": "5cadb407cfc3b702",
+        "type": "http request",
+        "z": "7620fe94c10dd96c",
+        "name": "",
+        "method": "GET",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "http://127.0.0.1:5000/predict",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 1350,
+        "y": 1240,
+        "wires": [
+            [
+                "da1f594724f2acaa"
+            ]
+        ]
+    },
+    {
+        "id": "da1f594724f2acaa",
+        "type": "function",
+        "z": "7620fe94c10dd96c",
+        "name": "AI dashboard data",
+        "func": "let d = msg.payload;\n\nlet risk = {\n    payload: d.prediction,\n    topic: \"AI Risk\"\n};\n\nlet confidence = {\n    payload: d.confidence,\n    topic: \"AI Confidence\"\n};\n\nlet accuracy = {\n    payload: d.model_accuracy,\n    topic: \"Model Accuracy\"\n};\n\nreturn [risk, confidence, accuracy];",
+        "outputs": 3,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1610,
+        "y": 1240,
+        "wires": [
+            [
+                "86425b25628ffbb8"
+            ],
+            [
+                "5c0f208bb2c83ab7"
+            ],
+            [
+                "6d76cf4b9e1cbc2a"
+            ]
+        ]
+    },
+    {
+        "id": "86425b25628ffbb8",
+        "type": "ui_text",
+        "z": "7620fe94c10dd96c",
+        "group": "fc628f5334c59414",
+        "order": 19,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "AI Risk Level",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 1930,
+        "y": 1160,
+        "wires": []
+    },
+    {
+        "id": "5c0f208bb2c83ab7",
+        "type": "ui_gauge",
+        "z": "7620fe94c10dd96c",
+        "name": "",
+        "group": "fc628f5334c59414",
+        "order": 20,
+        "width": "6",
+        "height": "4",
+        "gtype": "gage",
+        "title": "AI Confidence",
+        "label": "%",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "100",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 1940,
+        "y": 1240,
+        "wires": []
+    },
+    {
+        "id": "6d76cf4b9e1cbc2a",
+        "type": "ui_gauge",
+        "z": "7620fe94c10dd96c",
+        "name": "",
+        "group": "fc628f5334c59414",
+        "order": 21,
+        "width": "6",
+        "height": "4",
+        "gtype": "gage",
+        "title": "Model Accuracy",
+        "label": "%",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "100",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 1940,
+        "y": 1320,
+        "wires": []
+    },
+    {
+        "id": "fa6e925c047ebcf6",
+        "type": "inject",
+        "z": "7620fe94c10dd96c",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "30",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 1110,
+        "y": 1520,
+        "wires": [
+            [
+                "6c1175a39e06b468"
+            ]
+        ]
+    },
+    {
+        "id": "6c1175a39e06b468",
+        "type": "http request",
+        "z": "7620fe94c10dd96c",
+        "name": "",
+        "method": "GET",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "http://127.0.0.1:5000/analysis",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 1350,
+        "y": 1520,
+        "wires": [
+            [
+                "0f4a3f9c539b596c",
+                "39811c4720e93976"
+            ]
+        ]
+    },
+    {
+        "id": "0f4a3f9c539b596c",
+        "type": "function",
+        "z": "7620fe94c10dd96c",
+        "name": "Data Analysis",
+        "func": "let d = msg.payload;\n\nif (!d.available) {\n    msg.payload = \"No analysis data available\";\n    return msg;\n}\n\nmsg.payload =\n    \"Records: \" + d.records +\n    \"\\nTemperature Mean: \" +\n    d.statistics.temperature.mean +\n    \" °C\" +\n    \"\\nHumidity Mean: \" +\n    d.statistics.humidity.mean +\n    \" %\" +\n    \"\\nHeart Rate Mean: \" +\n    d.statistics.heartRate.mean +\n    \" BPM\" +\n    \"\\nSpO2 Mean: \" +\n    d.statistics.spo2.mean +\n    \" %\";\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1620,
+        "y": 1520,
+        "wires": [
+            [
+                "afd995f165b49d71"
+            ]
+        ]
+    },
+    {
+        "id": "afd995f165b49d71",
+        "type": "ui_text",
+        "z": "7620fe94c10dd96c",
+        "group": "fc628f5334c59414",
+        "order": 22,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Data Analysis",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 1940,
+        "y": 1520,
+        "wires": []
+    },
+    {
+        "id": "1131c4c04029bf2a",
+        "type": "ui_gauge",
+        "z": "7620fe94c10dd96c",
+        "name": "",
+        "group": "d28a164c95638aee",
+        "order": 4,
+        "width": "4",
+        "height": "4",
+        "gtype": "gage",
+        "title": "Water Level",
+        "label": "units",
+        "format": "{{msg.incubator.waterLevel}}",
+        "min": 0,
+        "max": "4095",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 1070,
+        "y": 720,
+        "wires": []
+    },
+    {
+        "id": "b57df8518e5a695c",
+        "type": "ui_button",
+        "z": "7620fe94c10dd96c",
+        "name": "",
+        "group": "56c8d199cae0e744",
+        "order": 6,
+        "width": "6",
+        "height": "1",
+        "passthru": false,
+        "label": "Humidifier ON",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "x": 380,
+        "y": 1340,
+        "wires": [
+            [
+                "f76b9b1ec4f855f3"
+            ]
+        ]
+    },
+    {
+        "id": "069d34f4174149c4",
+        "type": "ui_button",
+        "z": "7620fe94c10dd96c",
+        "name": "",
+        "group": "56c8d199cae0e744",
+        "order": 7,
+        "width": "6",
+        "height": "1",
+        "passthru": false,
+        "label": "Humidifier OFF",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "x": 380,
+        "y": 1400,
+        "wires": [
+            [
+                "6053f6c6cc93e84d"
+            ]
+        ]
+    },
+    {
+        "id": "f76b9b1ec4f855f3",
+        "type": "function",
+        "z": "7620fe94c10dd96c",
+        "name": "function 18",
+        "func": "msg.payload = JSON.stringify({\n    device: \"humidifier\",\n    command: \"ON\"\n});\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 650,
+        "y": 1340,
+        "wires": [
+            [
+                "c914b0993731ab89"
+            ]
+        ]
+    },
+    {
+        "id": "6053f6c6cc93e84d",
+        "type": "function",
+        "z": "7620fe94c10dd96c",
+        "name": "function 19",
+        "func": "msg.payload = JSON.stringify({\n    device: \"humidifier\",\n    command: \"OFF\"\n});\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 650,
+        "y": 1400,
+        "wires": [
+            [
+                "c914b0993731ab89"
+            ]
+        ]
+    },
+    {
+        "id": "39811c4720e93976",
+        "type": "debug",
+        "z": "7620fe94c10dd96c",
+        "name": "debug 3",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1740,
+        "y": 1620,
+        "wires": []
+    },
+    {
+        "id": "884ba298595203df",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "broker.hivemq.com",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "f4ba24c228e1cdb9",
+        "type": "ui_group",
+        "name": "Vital Signs",
+        "tab": "0c4c3fca6821e17f",
+        "order": 2,
+        "disp": true,
+        "width": "12",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "d28a164c95638aee",
+        "type": "ui_group",
+        "name": "Enviroment",
+        "tab": "0c4c3fca6821e17f",
+        "order": 3,
+        "disp": true,
+        "width": "12",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "4de107dcde037a26",
+        "type": "ui_group",
+        "name": "System Status",
+        "tab": "0c4c3fca6821e17f",
+        "order": 1,
+        "disp": true,
+        "width": "12",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "56c8d199cae0e744",
+        "type": "ui_group",
+        "name": "Actuator Control",
+        "tab": "0c4c3fca6821e17f",
+        "order": 5,
+        "disp": true,
+        "width": "12",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "fc628f5334c59414",
+        "type": "ui_group",
+        "name": "AI Analysis",
+        "tab": "0c4c3fca6821e17f",
+        "order": 4,
+        "disp": true,
+        "width": "12",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "0c4c3fca6821e17f",
+        "type": "ui_tab",
+        "name": "Smart Incubator",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "5f36d4d0ea84d44d",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]
